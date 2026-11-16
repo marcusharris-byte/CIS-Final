@@ -1,0 +1,143 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="900" viewBox="0 0 1400 900" role="img" aria-labelledby="title description">
+  <title id="title">Flick aim trainer data flow diagram</title>
+  <desc id="description">A data-focused diagram of the aim trainer showing player inputs, external website and font assets, in-memory session metrics, and the locally stored personal best.</desc>
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8z" fill="#89917a"/>
+    </marker>
+    <marker id="arrow-accent" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+      <path d="M0 0 8 4 0 8z" fill="#c6f36b"/>
+    </marker>
+    <style>
+      text { font-family: "DM Sans", "Segoe UI", sans-serif; fill: #e7e9dd; }
+      .mono { font-family: "DM Mono", "Courier New", monospace; letter-spacing: 1px; }
+      .muted { fill: #929687; }
+      .accent { fill: #c6f36b; }
+      .flow { fill: none; stroke: #89917a; stroke-width: 2; marker-end: url(#arrow); }
+      .flow-accent { fill: none; stroke: #c6f36b; stroke-width: 2; marker-end: url(#arrow-accent); }
+      .entity { fill: #1b1e18; stroke: #687054; stroke-width: 1.5; }
+      .process { fill: #20251a; stroke: #788e4d; stroke-width: 1.5; }
+      .store { fill: #191c17; stroke: #77835d; stroke-width: 1.5; }
+      .label-bg { fill: #151711; }
+    </style>
+  </defs>
+
+  <rect width="1400" height="900" fill="#11130f"/>
+  <circle cx="680" cy="450" r="450" fill="#252c1b" opacity=".14"/>
+
+  <text x="64" y="58" class="mono accent" font-size="11">FLICK / DATA FLOW DIAGRAM</text>
+  <text x="64" y="102" font-size="30" font-weight="600">Aim trainer data flow</text>
+  <text x="64" y="130" class="muted" font-size="13">Where training data comes from, how it is processed, and what is kept.</text>
+
+  <rect x="250" y="225" width="880" height="575" rx="12" fill="#151711" stroke="#424936" stroke-width="1.5" stroke-dasharray="7 6"/>
+  <rect x="278" y="210" width="198" height="28" rx="5" fill="#11130f"/>
+  <text x="290" y="229" class="mono accent" font-size="10">BROWSER / FLICK APP</text>
+
+  <!-- External entities -->
+  <rect x="55" y="392" width="160" height="100" rx="6" class="entity"/>
+  <text x="135" y="434" text-anchor="middle" font-size="15" font-weight="600">Player</text>
+  <text x="135" y="456" text-anchor="middle" class="muted" font-size="11">external entity</text>
+
+  <rect x="392" y="145" width="190" height="72" rx="6" class="entity"/>
+  <text x="487" y="176" text-anchor="middle" font-size="14" font-weight="600">Static site host</text>
+  <text x="487" y="197" text-anchor="middle" class="muted" font-size="10">serves app files</text>
+
+  <rect x="1170" y="390" width="180" height="100" rx="6" class="entity"/>
+  <text x="1260" y="432" text-anchor="middle" font-size="14" font-weight="600">Google Fonts</text>
+  <text x="1260" y="454" text-anchor="middle" class="muted" font-size="10">external font service</text>
+
+  <!-- App processes -->
+  <rect x="330" y="330" width="250" height="130" rx="22" class="process"/>
+  <circle cx="357" cy="357" r="13" fill="#303829"/>
+  <text x="357" y="361" text-anchor="middle" class="mono accent" font-size="10">P1</text>
+  <text x="455" y="381" text-anchor="middle" font-size="15" font-weight="600">Run aim session</text>
+  <text x="455" y="405" text-anchor="middle" class="muted" font-size="11">Manage settings, target,</text>
+  <text x="455" y="423" text-anchor="middle" class="muted" font-size="11">timer, and round state</text>
+  <text x="455" y="441" text-anchor="middle" class="muted" font-size="10">session data stays in memory</text>
+
+  <rect x="700" y="330" width="240" height="130" rx="22" class="process"/>
+  <circle cx="727" cy="357" r="13" fill="#303829"/>
+  <text x="727" y="361" text-anchor="middle" class="mono accent" font-size="10">P2</text>
+  <text x="820" y="381" text-anchor="middle" font-size="15" font-weight="600">Calculate metrics</text>
+  <text x="820" y="405" text-anchor="middle" class="muted" font-size="11">Score, hits, misses,</text>
+  <text x="820" y="423" text-anchor="middle" class="muted" font-size="11">accuracy, reaction time</text>
+  <text x="820" y="441" text-anchor="middle" class="muted" font-size="10">updated during the round</text>
+
+  <rect x="700" y="600" width="240" height="110" rx="22" class="process"/>
+  <circle cx="727" cy="627" r="13" fill="#303829"/>
+  <text x="727" y="631" text-anchor="middle" class="mono accent" font-size="10">P3</text>
+  <text x="820" y="651" text-anchor="middle" font-size="15" font-weight="600">Update personal best</text>
+  <text x="820" y="675" text-anchor="middle" class="muted" font-size="11">Compare final score;</text>
+  <text x="820" y="693" text-anchor="middle" class="muted" font-size="11">save only if it is higher</text>
+
+  <!-- Persistent data store -->
+  <path d="M355 610h230v90H355z" class="store"/>
+  <path d="M365 610v90m210-90v90" fill="none" stroke="#77835d" stroke-width="1.5"/>
+  <text x="470" y="643" text-anchor="middle" class="mono accent" font-size="10">D1</text>
+  <text x="470" y="665" text-anchor="middle" font-size="14" font-weight="600">localStorage</text>
+  <text x="470" y="684" text-anchor="middle" class="muted" font-size="10">personal best only</text>
+
+  <!-- Player input and display -->
+  <path d="M215 420 330 370" class="flow-accent"/>
+  <rect x="215" y="371" width="108" height="20" rx="4" class="label-bg"/>
+  <text x="269" y="385" text-anchor="middle" class="accent" font-size="10">settings + clicks</text>
+
+  <path d="M330 430 215 475" class="flow"/>
+  <rect x="216" y="446" width="105" height="20" rx="4" class="label-bg"/>
+  <text x="268" y="460" text-anchor="middle" class="muted" font-size="10">target + stats</text>
+
+  <!-- Static app assets -->
+  <path d="M487 217v48H455v65" class="flow"/>
+  <rect x="494" y="250" width="91" height="20" rx="4" class="label-bg"/>
+  <text x="539" y="264" text-anchor="middle" class="muted" font-size="10">HTML / CSS / JS</text>
+
+  <!-- Session input, events and live measurements -->
+  <path d="M580 375h120" class="flow-accent"/>
+  <rect x="586" y="348" width="108" height="20" rx="4" class="label-bg"/>
+  <text x="640" y="362" text-anchor="middle" class="accent" font-size="10">hit / miss events</text>
+
+  <path d="M700 425H640v58H455v-23" class="flow"/>
+  <rect x="512" y="469" width="135" height="20" rx="4" class="label-bg"/>
+  <text x="579" y="483" text-anchor="middle" class="muted" font-size="10">target + countdown</text>
+
+  <path d="M820 330v-58H455v58" class="flow-accent"/>
+  <rect x="548" y="263" width="174" height="20" rx="4" class="label-bg"/>
+  <text x="635" y="277" text-anchor="middle" class="accent" font-size="10">score, accuracy, reaction time</text>
+
+  <!-- Round completion and persistence -->
+  <path d="M820 460v140" class="flow-accent"/>
+  <rect x="830" y="510" width="123" height="20" rx="4" class="label-bg"/>
+  <text x="891" y="524" text-anchor="middle" class="accent" font-size="10">final round score</text>
+
+  <path d="M700 655h-115" class="flow-accent"/>
+  <rect x="587" y="626" width="108" height="20" rx="4" class="label-bg"/>
+  <text x="641" y="640" text-anchor="middle" class="accent" font-size="10">new best score</text>
+
+  <path d="M470 610V460" class="flow"/>
+  <rect x="477" y="527" width="115" height="20" rx="4" class="label-bg"/>
+  <text x="534" y="541" text-anchor="middle" class="muted" font-size="10">read saved best</text>
+
+  <path d="M580 450h70v40h100v110" class="flow"/>
+  <rect x="656" y="463" width="148" height="20" rx="4" class="label-bg"/>
+  <text x="730" y="477" text-anchor="middle" class="muted" font-size="10">saved best in app memory</text>
+
+  <path d="M700 630H620V495H580V435" class="flow-accent"/>
+  <rect x="585" y="475" width="121" height="20" rx="4" class="label-bg"/>
+  <text x="645" y="489" text-anchor="middle" class="accent" font-size="10">updated best display</text>
+
+  <!-- External font requests -->
+  <path d="M580 345H625V295H1260V390" class="flow"/>
+  <rect x="949" y="278" width="178" height="20" rx="4" class="label-bg"/>
+  <text x="1038" y="292" text-anchor="middle" class="muted" font-size="10">font stylesheet request</text>
+
+  <path d="M1170 455H1138V310H600V330" class="flow"/>
+  <rect x="946" y="300" width="153" height="20" rx="4" class="label-bg"/>
+  <text x="1022" y="314" text-anchor="middle" class="muted" font-size="10">font files returned</text>
+
+  <!-- Data handling note -->
+  <rect x="250" y="820" width="880" height="48" rx="7" fill="#1a1d16" stroke="#30352a"/>
+  <circle cx="275" cy="844" r="5" fill="#c6f36b"/>
+  <text x="291" y="848" font-size="11" fill="#c8cbbb">Round metrics stay in browser memory. Only the personal-best score persists in localStorage.</text>
+  <text x="64" y="870" class="mono muted" font-size="9">NO USER ACCOUNT OR BACKEND API</text>
+  <text x="1336" y="870" text-anchor="end" class="mono accent" font-size="9">FLICK ✳</text>
+</svg>
